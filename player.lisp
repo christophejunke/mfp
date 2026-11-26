@@ -12,7 +12,7 @@
      (setf file (download entry)))
     ((numberp file)
      (setf file
-           (download (or (find file *entries* :key #'index)
+           (download (or (find file (entries) :key #'index)
                          (error "no such entry: ~d" file)))))
     ((not file)
      (multiple-value-setq (file entry) (mpv-random-file))))
